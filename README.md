@@ -88,21 +88,6 @@ local enemy_schema = Schema.object({
 
 These are warnings, not validation errors — they don't affect `ok`.
 
-## Design Philosophy
-
-Schema validates *shape*, not *meaning*. It deliberately does not include:
-
-* **Custom validation functions** — cross-field rules (e.g. "drop chances must
-  sum to 1.0") are game logic, not schema validation, and belong in your own
-  loader code.
-* **Default values** — Schema checks data, it doesn't modify it. Keeping
-  validation and transformation separate keeps both simpler.
-* **Union / one-of types** — adds significant complexity for error reporting
-  with little benefit for typical game data files.
-
-If you find yourself needing one of these, it's worth solving at the call site
-first — Schema is meant to stay small.
-
 ## Compatibility
 
 Works in both pure Lua and LÖVE2D. Optionally integrates with
